@@ -1,9 +1,6 @@
 __pycache__/
 *.pyc
 
-# Generated sample output
-assets/
-
 # OS / editor
 .DS_Store
 Thumbs.db
