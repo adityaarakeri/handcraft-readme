@@ -76,13 +76,16 @@ def github_slug(heading: str) -> str:
         if ch in (" ", "-"):
             out.append("-")
             continue
+        if ch in ("︎", "️"):
+            # Emoji variation selectors are marks, but GitHub drops them
+            # along with the emoji they follow.
+            continue
         cat = unicodedata.category(ch)
         # Keep Unicode letters (L*), marks (M*), digits (N*), underscore
         if cat[0] in ("L", "M", "N") or ch == "_":
             out.append(ch)
-    slug = "".join(out)
-    slug = re.sub(r"-+", "-", slug).strip("-")
-    return slug
+    # Like GitHub, keep every hyphen: "A & B" -> "a--b", "✨ Features" -> "-features".
+    return "".join(out)
 
 
 def strip_fenced_blocks(text: str) -> tuple[str, list[tuple[str, str]]]:
