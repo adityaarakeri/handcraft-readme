@@ -110,6 +110,7 @@ generators print a `<picture>` block ready to paste.
 
 | Script | Output |
 |---|---|
+| `ascii_hero.py` | Deterministic ASCII canvas & hybrid vector SVG compiler (blocks, Braille, box-drawing, font rasterizer) |
 | `outline_text.py` | Text in any font file as an SVG path (`uv run` fetches `uharfbuzz`) |
 | `check_hero_svg.py` | Flags template tells in a banner, renders it on three GitHub themes at two widths |
 | `gen_hero_svg.py` | Plain placeholder banner from four fixed templates |
@@ -117,11 +118,7 @@ generators print a `<picture>` block ready to paste.
 | `gen_social_card.py` | 1280×640 social preview, plus a PNG if `rsvg-convert` or `magick` exists |
 | `audit_readme.py` | Links, anchors, badges, filler phrases, media size, registry URLs, locale parity |
 
-Banners are drawn per repo, not picked from a template. The agent writes three concepts from
-what the code does and drops any that would still work with another project's name on it. The
-one above is a hyped headline after an editor got to it ("stet" means "let it stand"), drawn
-by [`assets/build_hero.py`](assets/build_hero.py). The method is in
-[`references/hero-art-direction.md`](references/hero-art-direction.md).
+Banners are drawn per repo, not picked from a template. The agent drafts repo-specific options—custom vector SVG, ASCII hero SVG ([`references/ascii-hero.md`](references/ascii-hero.md)), or a plain heading—drops any that would still work with another project's name on it, and lets you choose based on your understanding of the repo. The one above is a hyped headline after an editor got to it ("stet" means "let it stand"), drawn by [`assets/build_hero.py`](assets/build_hero.py). The method is in [`references/hero-art-direction.md`](references/hero-art-direction.md).
 
 <details>
 <summary><strong>Benchmark chart example</strong></summary>
