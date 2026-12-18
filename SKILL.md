@@ -49,8 +49,15 @@ Pick **one**—never mash templates together:
 4. **AI / Agent / Model** (`ollama`, `vllm`, `browser-use`) — Real output GIF/MP4, clean Mermaid/SVG architecture, provider/model matrix, evals, citation.
 5. **HN Purist / Systems** (`sqlite`, `htmx`, `ghostty`) — **No banner, zero hype.** Immediate code/usage, tight engineering prose, maximum signal-to-noise.
 
-### B. Hero Concept (skip for HN Purist)
-**Read `references/hero-art-direction.md` before drawing anything.** Every hero is drawn from scratch from something only this repo has. Write three one-sentence concepts, reject any that would still work with a competitor's name in it, and state your pick in one line. If none survives, use a plain `# name` heading instead of a banner.
+### B. Hero Medium & Concept (skip for HN Purist)
+**Read `references/hero-art-direction.md` (and `references/ascii-hero.md` when ASCII fits) before proposing or drawing anything.** Every hero is built from something only this repo has and must pass the swap test (drop any concept that would still work with a competitor's name in it).
+
+Unless the user already specified a hero medium/concept or asked you to choose without asking, **present 2–3 distinct, repo-specific hero options** so the user can choose based on their understanding of the repo:
+- **Option 1 — Custom Vector SVG:** 1-sentence repo-specific visual concept (`references/hero-art-direction.md`).
+- **Option 2 — ASCII Hero SVG:** 1-sentence repo-specific ASCII concept (`references/ascii-hero.md`, compiled with `scripts/ascii_hero.py`).
+- **Option 3 — Plain `# name` heading:** minimalist, zero banner.
+
+Give a brief 1-line recommendation grounded in Step 1 forensics and wait for the user's pick (or proceed directly if the user already locked a direction).
 
 ### C. Language Plan (read `references/i18n.md` whenever non-English or multilingual is requested)
 - **Single native language:** Write primary `README.md` directly in that language with native developer idioms.
@@ -81,11 +88,13 @@ Read `references/gfm-visuals.md`. Every non-purist README follows this tight ver
 
 Heroes are drawn per repo. Charts come from a script. Both ship as transparent light/dark SVG pairs inside `<picture>`:
 
-- **Hero Banner (Light + Dark SVGs):** Draw the Step 2 concept yourself, following `references/hero-art-direction.md`. Outline the lettering from a typeface chosen for the concept, then check the pair and open the contact sheet it renders:
-  ```bash
-  uv run scripts/outline_text.py --font Face.ttf --text "mytool" --size 90 --x 20 --y 110
-  python3 scripts/check_hero_svg.py assets/hero-light.svg assets/hero-dark.svg --sheet /tmp/hero-sheet.svg
-  ```
+- **Hero Banner (Light + Dark SVGs):**
+  - **Custom Vector Hero:** Draw the Step 2 concept yourself, following `references/hero-art-direction.md`. Outline the lettering from a typeface chosen for the concept, then check the pair and open the contact sheet it renders:
+    ```bash
+    uv run scripts/outline_text.py --font Face.ttf --text "mytool" --size 90 --x 20 --y 110
+    python3 scripts/check_hero_svg.py assets/hero-light.svg assets/hero-dark.svg --sheet /tmp/hero-sheet.svg
+    ```
+  - **ASCII Hero SVG:** Following `references/ascii-hero.md`, compose the Step 2 ASCII concept in a committed `assets/build_hero.py` using `AsciiCanvas` from `scripts/ascii_hero.py` (or compile raw ASCII + color maps via its CLI), emit `assets/hero-light.svg` + `assets/hero-dark.svg` (and `assets/social-preview.svg`), then verify with `check_hero_svg.py`.
   Do not use `scripts/gen_hero_svg.py` for a finished README. Its four fixed templates look the same on every repo. It is only for a throwaway placeholder the user asked for.
 - **Benchmark Bar Chart (Light + Dark SVGs):**
   ```bash
@@ -150,6 +159,8 @@ Read `references/copywriting-anti-slop.md` (and `references/i18n.md` if multilin
 - `references/copywriting-anti-slop.md` — Hook patterns, per-language banned cliché lists, and final QA checklist. Read in Step 5.
 - `references/i18n.md` — Multilingual architecture, autonym switchers, transcreation rules, CJK/RTL formatting, and cross-locale parity. Read whenever writing non-English or multilingual READMEs.
 - `references/hero-art-direction.md` — How to find, draw, and judge a hero that belongs to one repo. Read in Step 2, before any hero work.
+- `references/ascii-hero.md` — Craft rules, grid/phone budgets, and palette ramps for ASCII Hero SVGs. Read in Step 2 when proposing or building an ASCII hero.
+- `scripts/ascii_hero.py` — Deterministic `AsciiCanvas` composer and hybrid vector SVG compiler (blocks, Braille, box-drawing, font rasterizer, and raw `.txt` compiler).
 - `scripts/outline_text.py` — Any font file to SVG paths, with kerning. Run with `uv run`.
 - `scripts/check_hero_svg.py` — Flags GitHub-breaking SVG and template tells, and renders a contact sheet on three GitHub themes at two widths.
 - `scripts/gen_hero_svg.py` — Four fixed templates. Placeholder use only.

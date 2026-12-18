@@ -23,16 +23,20 @@ glowing orbs, circuit traces, hexagons.
 
 If the repo has a logo or brand, start there and keep its colors and typeface.
 
-## 2. Write three concepts, pick one
+## 2. Draft distinct options, pass the swap test, let the user pick
 
-One sentence each: *"The banner shows ___, because this repo ___."* Make them different in
-kind, not three layouts of one idea. For example:
-- the name **undergoes** what the tool does
-- the tool's **real output** is the picture, and the name sits inside it
+Write 2–3 one-sentence options: *"The banner shows ___, because this repo ___."* Make them different in
+kind, not layouts of one idea—and include an **ASCII Hero SVG** option (`references/ascii-hero.md`)
+alongside **Custom Vector SVG** and **Plain `# name` heading** when ASCII fits the project:
+- the name **undergoes** what the tool does (vector or domain-glyph ASCII)
+- the tool's **real output or signal** is the picture, and the name sits inside it
 - one **object or notation** from the field, drawn large
 
-Pick with the **swap test**: put a competitor's name in it. If it still makes sense, drop it.
-If all three fail, go back to section 1. Tell the user which concept you chose, in one line.
+Filter every option with the **swap test**: put a competitor's name in it. If it still makes sense, drop it.
+If none survives, use a plain `# name` heading.
+
+Present the surviving options to the user with a brief 1-line recommendation so they can choose based
+on their understanding of the repo (unless the user already picked a hero style/medium or asked you to decide).
 
 Three examples, to show how specific to be. **Do not reuse them:**
 - A deduplicating backup tool: the name set with its repeated letters drawn once, and thin
