@@ -9,7 +9,7 @@ Pick **one** archetype during Step 2 based on what the repository actually is an
 **Audience:** Impatient engineers who judge a CLI by install friction, speed, and output clarity.
 
 ### Above the Fold
-1. Compact centered hero (`terminal` or `swiss` style) — or just clean wordmark + H1.
+1. Compact hero drawn for this repo (`hero-art-direction.md`), or just the H1.
 2. One-sentence positioning naming the mechanism (`written in Rust`, `single static binary`, `zero dependencies`).
 3. 1-line Micro-Nav (`Install · Usage · Benchmarks · Configuration`) + max 3–4 badges (release, CI, license, downloads).
 4. **Proof Artifact:** A crisp 5–8s terminal recording (GIF/MP4 or clean terminal SVG) OR a benchmark bar chart comparing against the incumbent tool.
@@ -33,7 +33,7 @@ Pick **one** archetype during Step 2 based on what the repository actually is an
 **Audience:** Developers scanning for API ergonomics, type safety, bundle/runtime overhead, and lock-in risk.
 
 ### Above the Fold
-1. Clean centered hero (`swiss` or `editorial` style).
+1. Hero drawn for this repo (`hero-art-direction.md`), or just the H1.
 2. One-sentence positioning stating exact runtime/language and wedge.
 3. 1-line Micro-Nav (`Quickstart · Examples · Why X? · API`) + max 4 badges (npm/PyPI/crates version, bundle size/downloads, CI, license).
 4. **Proof Artifact:** A 6–12 line **"Hello Wow"** code snippet that demonstrates the sharpest ergonomic win immediately (no boilerplate imports or 40-line setup).
@@ -77,7 +77,7 @@ Pick **one** archetype during Step 2 based on what the repository actually is an
 **Audience:** ML engineers, AI app builders, and researchers looking for reproducibility, supported models/providers, evals, and hardware requirements.
 
 ### Above the Fold
-1. Clean hero (`blueprint` or `swiss` style) + crisp positioning sentence.
+1. Hero drawn for this repo (`hero-art-direction.md`) + crisp positioning sentence.
 2. 1-line Micro-Nav (`Quickstart · Architecture · Benchmarks · Models · Citation`) + badges (paper/arXiv, Hugging Face, release, license).
 3. **Proof Artifact:** Real agent execution recording / before-after output sample OR real evaluation bar chart/table.
 4. **30-Second Quickstart:** Exact install + working minimal run command (explicitly noting API keys or GPU/RAM requirements).

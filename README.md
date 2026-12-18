@@ -105,22 +105,23 @@ tells you what to measure.
 
 ## Scripts
 
-Standard library only. Each generator prints a `<picture>` block ready to paste.
+Standard library only, except `outline_text.py`. The chart and placeholder
+generators print a `<picture>` block ready to paste.
 
 | Script | Output |
 |---|---|
-| `gen_hero_svg.py` | Hero banner in `swiss`, `terminal`, `blueprint`, or `editorial` style |
+| `outline_text.py` | Text in any font file as an SVG path (`uv run` fetches `uharfbuzz`) |
+| `check_hero_svg.py` | Flags template tells in a banner, renders it on three GitHub themes at two widths |
+| `gen_hero_svg.py` | Plain placeholder banner from four fixed templates |
 | `gen_chart_svg.py` | Horizontal bar chart from numbers you measured |
 | `gen_social_card.py` | 1280×640 social preview, plus a PNG if `rsvg-convert` or `magick` exists |
 | `audit_readme.py` | Links, anchors, badges, filler phrases, media size, registry URLs, locale parity |
 
-The banner at the top of this page came from:
-
-```bash
-python3 scripts/gen_hero_svg.py --name handcraft-readme \
-  --subtitle "READMEs built from what the repo actually contains" \
-  --tag "AGENT SKILL" --style editorial --out-dir assets --prefix hero
-```
+Banners are drawn per repo, not picked from a template. The agent writes three concepts from
+what the code does and drops any that would still work with another project's name on it. The
+one above is a hyped headline after an editor got to it ("stet" means "let it stand"), drawn
+by [`assets/build_hero.py`](assets/build_hero.py). The method is in
+[`references/hero-art-direction.md`](references/hero-art-direction.md).
 
 <details>
 <summary><strong>Benchmark chart example</strong></summary>
@@ -148,10 +149,10 @@ python3 scripts/gen_chart_svg.py \
 
 ```text
 SKILL.md        the six-step workflow the agent follows
-references/     archetypes, GitHub rendering rules, copy rules, i18n
+references/     archetypes, banner art direction, GitHub rendering rules, copy rules, i18n
 scripts/        generators and the audit
 examples/       the generated README audited above
-assets/         this README's banner and social preview
+assets/         this README's banner, its source, and social preview
 ```
 
 Part of [Astack](https://github.com/adityaarakeri/Astack). [MIT](LICENSE) licensed.

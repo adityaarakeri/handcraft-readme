@@ -20,7 +20,7 @@ Always use `<picture>` with `prefers-color-scheme` rather than deprecated `#gh-d
 
 ### Critical SVG Constraints on GitHub
 1. **Transparent backgrounds always:** GitHub has *multiple* dark modes (`#0d1117` Dark Default, `#22272e` Dark Dimmed, `#0a0c10` High Contrast). A transparent SVG blends seamlessly on all of them; a hardcoded `#0d1117` rectangle creates an ugly dark box seam on Dark Dimmed.
-2. **No external web fonts:** GitHub proxies SVGs through `camo` with strict CSP—`@import url(...)` and Google Fonts are stripped silently and fall back to serif. Always use explicit system font stacks:
+2. **No external web fonts:** GitHub proxies SVGs through `camo` with strict CSP—`@import url(...)` and Google Fonts are stripped silently and fall back to serif. For a hero, outline the lettering into paths (`scripts/outline_text.py`). For small chart labels, use explicit system font stacks:
    - Sans: `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`
    - Mono: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`
    - Serif: `Georgia, "Times New Roman", serif`
@@ -88,7 +88,7 @@ Never commit multi-megabyte GIFs into git history—every `git clone` pays that 
 
 | Priority | Format | When to Use | Size Target |
 | :--- | :--- | :--- | :--- |
-| 1 | **Vector SVG** | Hero banners, benchmark charts, architecture diagrams, crisp terminal frames | < 30 KB |
+| 1 | **Vector SVG** | Hero banners, benchmark charts, architecture diagrams, crisp terminal frames | < 60 KB |
 | 2 | **GitHub-hosted `.mp4`** | Rich UI walkthroughs or multi-step CLI demos (auto-plays inline, zero git bloat when hosted via GitHub Releases or issue attachment URLs) | Any (off-repo) |
 | 3 | **Optimized WebP / PNG** | Static product screenshots (pair light + dark with `<picture>`) | < 250 KB |
 | 4 | **Optimized GIF** | Short 3–6s loops only when MP4 isn't possible (use palette optimization, 12–15 fps, max 900px wide) | < 1.5 MB |

@@ -15,7 +15,7 @@ Build GitHub READMEs that earn stars in the first 10 seconds and get screenshott
 
 Work through the six steps in order. Never skip Step 1 (Repo Forensics) or Step 6 (Audit & Visual QA).
 
-**Paths:** every `scripts/...` and `references/...` path below is relative to this skill's own folder (the one containing this `SKILL.md`), not the repo you are writing a README for. Read references from there, and run scripts by their full path from the target repo's root so `--out-dir assets` lands in that repo. The scripts need only Python 3.9+ and the standard library.
+**Paths:** every `scripts/...` and `references/...` path below is relative to this skill's own folder (the one containing this `SKILL.md`), not the repo you are writing a README for. Read references from there, and run scripts by their full path from the target repo's root so `--out-dir assets` lands in that repo. The scripts need only Python 3.9+ and the standard library, except `outline_text.py`, which `uv run` gives its one dependency.
 
 ---
 
@@ -37,24 +37,20 @@ Extract and write down (briefly, in your working notes):
 
 ---
 
-## Step 2: Lock Archetype, Visual Grammar & Languages
+## Step 2: Lock Archetype, Hero Concept & Languages
 
 Settle three decisions. If the user already specified them, don't re-ask. If the repo makes the best defaults obvious and the user wants you to just build it, state your chosen defaults in one line and proceed; if ambiguous, ask once concisely.
 
 ### A. Archetype (read `references/archetypes.md`)
 Pick **one**—never mash templates together:
 1. **CLI / DevTool** (`uv`, `ripgrep`, `fzf`) — 1-line install, terminal proof, benchmark bar chart, tight subcommand table.
-2. **Library / SDK** (`hono`, `pydantic`, `zod`) — Crisp hero, 8-line "hello wow" code snippet, honest comparison matrix.
+2. **Library / SDK** (`hono`, `pydantic`, `zod`) — Hero drawn for this repo, 8-line "hello wow" code snippet, honest comparison matrix.
 3. **UI / Self-Hosted App** (`excalidraw`, `n8n`, `zed`) — Full-width screenshot/video above the fold, 1-command local/Docker launch, compact feature visuals.
 4. **AI / Agent / Model** (`ollama`, `vllm`, `browser-use`) — Real output GIF/MP4, clean Mermaid/SVG architecture, provider/model matrix, evals, citation.
 5. **HN Purist / Systems** (`sqlite`, `htmx`, `ghostty`) — **No banner, zero hype.** Immediate code/usage, tight engineering prose, maximum signal-to-noise.
 
-### B. Visual Grammar (for generated banners/charts; skip for HN Purist)
-Never reuse a single house look across unrelated repos. Pick the grammar that fits the repo (and pass the repo's existing accent color via `--accent` if found):
-- `swiss` — Crisp typographic wordmark, bold geometry, hairline rule, single accent. Best for SDKs, frameworks, design tools.
-- `terminal` — Monospace prompt motif, window chrome, high-contrast command aesthetic. Best for CLIs, shells, DevOps tools.
-- `blueprint` — Subtle architectural grid, corner registration ticks, technical spec callout. Best for infrastructure, databases, compilers, AI systems.
-- `editorial` — Warm, calm serif/sans contrast with generous whitespace. Best for writing tools, docs engines, human-facing apps.
+### B. Hero Concept (skip for HN Purist)
+**Read `references/hero-art-direction.md` before drawing anything.** Every hero is drawn from scratch from something only this repo has. Write three one-sentence concepts, reject any that would still work with a competitor's name in it, and state your pick in one line. If none survives, use a plain `# name` heading instead of a banner.
 
 ### C. Language Plan (read `references/i18n.md` whenever non-English or multilingual is requested)
 - **Single native language:** Write primary `README.md` directly in that language with native developer idioms.
@@ -83,17 +79,14 @@ Read `references/gfm-visuals.md`. Every non-purist README follows this tight ver
 
 ## Step 4: Generate Visual Assets (When Helpful)
 
-Use the bundled zero-dependency Python scripts in `scripts/` (all output transparent-background light/dark SVG pairs using GitHub CSP-safe system font stacks and print ready-to-paste `<picture>` Markdown):
+Heroes are drawn per repo. Charts come from a script. Both ship as transparent light/dark SVG pairs inside `<picture>`:
 
-- **Hero Banner (Light + Dark SVGs):**
+- **Hero Banner (Light + Dark SVGs):** Draw the Step 2 concept yourself, following `references/hero-art-direction.md`. Outline the lettering from a typeface chosen for the concept, then check the pair and open the contact sheet it renders:
   ```bash
-  python3 scripts/gen_hero_svg.py \
-    --name "mytool" \
-    --subtitle "Fast local SQLite sync" \
-    --style swiss \
-    --accent "#e11d48" \
-    --out-dir assets
+  uv run scripts/outline_text.py --font Face.ttf --text "mytool" --size 90 --x 20 --y 110
+  python3 scripts/check_hero_svg.py assets/hero-light.svg assets/hero-dark.svg --sheet /tmp/hero-sheet.svg
   ```
+  Do not use `scripts/gen_hero_svg.py` for a finished README. Its four fixed templates look the same on every repo. It is only for a throwaway placeholder the user asked for.
 - **Benchmark Bar Chart (Light + Dark SVGs):**
   ```bash
   python3 scripts/gen_chart_svg.py \
@@ -103,12 +96,11 @@ Use the bundled zero-dependency Python scripts in `scripts/` (all output transpa
     --data '[{"label":"mytool","value":0.42,"highlight":true},{"label":"tool-b","value":4.8},{"label":"tool-c","value":11.2}]' \
     --out-dir assets
   ```
-- **GitHub Social Preview (`og:image`, 1280×640):**
+- **GitHub Social Preview (`og:image`, 1280×640):** Reuse the hero drawing, scaled up on a solid background. Only when the README has no hero, use the text card:
   ```bash
   python3 scripts/gen_social_card.py \
     --name "mytool" \
     --tagline "Fast local SQLite sync in one static binary" \
-    --style swiss \
     --accent "#e11d48" \
     --out assets/social-preview.svg
   ```
@@ -143,7 +135,7 @@ Read `references/copywriting-anti-slop.md` (and `references/i18n.md` if multilin
    python3 scripts/audit_readme.py README.md README.zh-CN.md README.ja.md
    ```
    Fix every reported error before shipping.
-2. **Visual QA on generated SVGs:** If you generated any SVG banner or chart, render it to PNG (e.g., via `rsvg-convert`, `qlmanage -t`, or headless browser if available) or inspect SVG coordinates/text lengths to confirm zero text clipping, overlap, or contrast defects in both light and dark modes.
+2. **Visual QA on generated SVGs:** If you generated any SVG banner or chart, render it to PNG (e.g., via `rsvg-convert`, `qlmanage -t`, or headless browser if available) or inspect SVG coordinates/text lengths to confirm zero text clipping, overlap, or contrast defects in both light and dark modes. For the hero, this means looking at the `check_hero_svg.py` contact sheet image, not just a passing check.
 3. **Deliver with a compact "Repo Launch Polish" snippet** (3–5 lines in your final message, outside the README):
    - Suggested GitHub **About** one-liner (≤ 120 chars)
    - Suggested 5–8 **GitHub Topics**
@@ -157,7 +149,10 @@ Read `references/copywriting-anti-slop.md` (and `references/i18n.md` if multilin
 - `references/gfm-visuals.md` — GitHub Markdown rendering constraints, dark/light `<picture>`, tiered navigation, mobile tables, zero-bloat media, and npm/PyPI/crates.io rules. Read in Step 3.
 - `references/copywriting-anti-slop.md` — Hook patterns, per-language banned cliché lists, and final QA checklist. Read in Step 5.
 - `references/i18n.md` — Multilingual architecture, autonym switchers, transcreation rules, CJK/RTL formatting, and cross-locale parity. Read whenever writing non-English or multilingual READMEs.
-- `scripts/gen_hero_svg.py` — Light + dark transparent hero SVG generator (`swiss`, `terminal`, `blueprint`, `editorial`).
+- `references/hero-art-direction.md` — How to find, draw, and judge a hero that belongs to one repo. Read in Step 2, before any hero work.
+- `scripts/outline_text.py` — Any font file to SVG paths, with kerning. Run with `uv run`.
+- `scripts/check_hero_svg.py` — Flags GitHub-breaking SVG and template tells, and renders a contact sheet on three GitHub themes at two widths.
+- `scripts/gen_hero_svg.py` — Four fixed templates. Placeholder use only.
 - `scripts/gen_chart_svg.py` — Light + dark horizontal benchmark bar-chart SVG generator.
 - `scripts/gen_social_card.py` — 1280×640 GitHub Social Preview (`og:image`) generator.
 - `scripts/audit_readme.py` — Link, anchor, badge, anti-slop, media-bloat, registry, and i18n parity auditor.
